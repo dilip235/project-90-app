@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Project 90">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Project 90</title>
+<style>
+:root{--bg:#0b1220;--panel:#141f31;--panel2:#1b2940;--text:#eef4ff;--muted:#9aabc3;--green:#55d6a0;--blue:#78aaff;--line:#2a3a52;--orange:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101b2d 55%,#0b1220);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(86px + env(safe-area-inset-bottom))}
+header{padding:18px 4px 12px;display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0;letter-spacing:.5px}h2{font-size:18px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px}.pill{border:1px solid #315b4d;color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111c2b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px;display:flex;flex-direction:column;gap:4px;align-items:center}nav button.active{color:var(--green)}nav b{font-size:18px}
+.page{display:none}.page.active{display:block}.card{background:rgba(20,31,49,.96);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:var(--panel2);border-radius:14px;padding:13px}.metric strong{display:block;font-size:22px;margin:5px 0}.metric span{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#26354b;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--green);width:0}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;background:#0e1828;border:1px solid #33445d;border-radius:10px;padding:11px;color:var(--text);font:inherit}input[type=checkbox]{width:auto;transform:scale(1.15);margin-right:8px}button.primary{background:var(--green);color:#092016;border:0;border-radius:11px;padding:12px 15px;font-weight:700;width:100%;margin-top:12px}button.secondary{background:#253650;color:var(--text);border:1px solid #3b506d;border-radius:10px;padding:10px 12px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.task{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.task:last-child{border:0}.tag{font-size:11px;color:var(--blue);background:#1c3150;padding:4px 8px;border-radius:20px;display:inline-block}
+.foodrow{display:grid;grid-template-columns:1fr 68px;gap:8px;align-items:center;margin:7px 0}.small{font-size:11px;color:var(--muted)}.hidden{display:none!important}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 5px}
+</style>
+</head>
+<body>
+<header><div><h1>PROJECT 90</h1><div class="muted">Fitness · DevOps + AI · Discipline · Finance</div></div><span class="pill">90-DAY RESET</span></header>
+
+<section id="home" class="page active">
+ <div class="card">
+  <div class="row"><div><div class="muted">TODAY</div><h2 id="todayLabel">—</h2></div><div style="text-align:right"><span class="tag" id="dayCount">Day — / 90</span></div></div>
+  <div class="grid">
+   <div class="metric"><span>WEIGHT</span><strong id="weightBig">— kg</strong><span>Target below 75 kg</span></div>
+   <div class="metric"><span>CALORIES</span><strong id="calBig">0 / 1,900</strong><span>Food log today</span></div>
+   <div class="metric"><span>PROTEIN</span><strong id="proteinBig">0 / 140 g</strong><span>Daily target</span></div>
+   <div class="metric"><span>LEARNING</span><strong id="learningBig">0 / 2 hrs</strong><span>DevOps + AI</span></div>
+  </div>
+  <label>Daily completion</label><div class="progress"><i id="progressBar"></i></div><div class="muted" id="progressText">0% complete</div>
+ </div>
+ <div class="card"><h3>Today's priorities</h3><div id="homeTasks"></div></div>
+ <div class="card"><h3>Challenge milestones</h3><div class="row"><div><div class="muted">START</div><b>88 kg</b></div><div><div class="muted">TARGET</div><b>&lt;75 kg</b></div><div><div class="muted">BIRTHDAY</div><b>2 Mar 2027</b></div></div><div class="small" style="margin-top:10px">Weight goal is ambitious. Focus on sustainable progress, strength, recovery and adequate sleep.</div></div>
+</section>
+
+<section id="fitness" class="page">
+ <div class="card"><h2>Fitness log</h2><label>Date</label><input type="date" id="fitDate">
+ <div class="row"><div><label>Morning weight (kg)</label><input type="number" id="weight" step=".1" placeholder="e.g. 88.0"></div><div><label>Sleep (hours)</label><input type="number" id="sleep" step=".25" placeholder="e.g. 7.5"></div></div>
+ <div class="row"><div><label>Steps</label><input type="number" id="steps" placeholder="e.g. 8000"></div><div><label>Water (litres)</label><input type="number" id="water" step=".1" placeholder="e.g. 2.5"></div></div>
+ <label>Work shift</label><select id="shift"><option>3 PM–1 AM</option><option>5 PM–3 AM</option><option>Off</option></select>
+ <label>Gym session (2 hours total)</label>
+ <div id="gymTasks">
+ <div class="task"><label><input type="checkbox" id="warm">Warm-up & mobility · 15 min</label></div>
+ <div class="task"><label><input type="checkbox" id="strength">Strength training · 75 min</label></div>
+ <div class="task"><label><input type="checkbox" id="cardio">Cardio · 20 min</label></div>
+ <div class="task"><label><input type="checkbox" id="cool">Cool-down · 10 min</label></div>
+ </div>
+ <label>Workout notes</label><textarea id="workoutNotes" rows="2" placeholder="Exercises, weights, energy, modifications..."></textarea>
+ <button class="primary" onclick="saveFitness()">Save fitness log</button></div>
+ <div class="card"><h3>Recent weigh-ins</h3><div id="weightHistory" class="small">No weigh-ins saved yet.</div></div>
+</section>
+
+<section id="food" class="page">
+ <div class="card"><h2>Food & nutrition</h2><label>Date</label><input type="date" id="foodDate">
+ <div class="grid"><div class="metric"><span>CALORIES</span><strong id="foodCal">0</strong><span>/ 1,900 kcal</span></div><div class="metric"><span>PROTEIN</span><strong id="foodProtein">0 g</strong><span>/ 140 g</span></div></div>
+ <div class="row"><div class="metric"><span>CARBS</span><strong id="foodCarbs">0 g</strong><span>Target ~200 g</span></div><div class="metric"><span>FAT</span><strong id="foodFat">0 g</strong><span>Target ~60 g</span></div></div>
+ <label>Meal</label><select id="mealType"><option>Pre-workout</option><option>During workout</option><option>Post-workout</option><option>Breakfast</option><option>Lunch</option><option>Dry fruits</option><option>Fruit snack</option><option>Dinner</option><option>After shift</option></select>
+ <label>Food item</label><select id="foodItem"></select>
+ <div class="row"><div><label>Servings</label><input type="number" id="servings" step=".25" min=".25" value="1"></div><div><label>&nbsp;</label><button class="secondary" style="width:100%" onclick="addFood()">Add food</button></div></div>
+ <div class="small">Values are estimates. Edit the Food Database within the app when you know your product label or exact recipe.</div>
+ </div>
+ <div class="card"><h3>Today's food entries</h3><div id="foodEntries" class="small">No food logged yet.</div><button class="secondary" onclick="clearFoodDay()">Clear this day's food log</button></div>
+ <div class="card"><h3>Meal timing guide</h3><div class="task">9:30 AM · Pre-workout snack</div><div class="task">10 AM–12 PM · Gym; tender coconut water + water</div><div class="task">12:15 PM · Whey after workout</div><div class="task">1 PM · Ragi ball breakfast</div><div class="task">4 PM · Small protein-rich lunch</div><div class="task">5:30 PM · Almonds, raisins, walnuts, date</div><div class="task">7:30 PM · Papaya + pineapple</div><div class="task">9:30 PM · Ragi ball dinner + protein</div><div class="task">12 AM · Protein snack if needed</div></div>
+</section>
+
+<section id="career" class="page">
+ <div class="card"><h2>DevOps + AI learning</h2><label>Date</label><input type="date" id="careerDate">
+ <div class="row"><div><label>Learning hours</label><input type="number" id="learnHours" step=".25" placeholder="e.g. 2"></div><div><label>Topic</label><select id="topic"><option>Linux</option><option>Networking</option><option>Git / GitHub</option><option>Shell / Python</option><option>Docker</option><option>Kubernetes</option><option>Jenkins / CI-CD</option><option>Terraform / Ansible</option><option>Azure</option><option>LLMs / RAG</option><option>AI automation project</option><option>Interview preparation</option></select></div></div>
+ <label>What did you learn / build?</label><textarea id="learnNotes" rows="3" placeholder="Commands practiced, lab completed, project progress..."></textarea>
+ <button class="primary" onclick="saveCareer()">Save learning</button></div>
+ <div class="card"><h3>Roadmap to June 2027</h3><div class="task">December · Linux, networking, Git, scripting</div><div class="task">January · Docker, Kubernetes, CI/CD</div><div class="task">February · Azure, Terraform, Ansible</div><div class="task">March · Python, LLMs, RAG foundations</div><div class="task">April · Build AI + DevOps portfolio projects</div><div class="task">May · Resume, GitHub, mock interviews</div><div class="task">June · Apply and interview for DevOps / Platform roles</div></div>
+ <div class="card"><h3>Learning history</h3><div id="careerHistory" class="small">No learning logged yet.</div></div>
+</section>
+
+<section id="finance" class="page">
+ <div class="card"><h2>Expense tracker</h2><label>Date</label><input type="date" id="expenseDate">
+ <label>Description</label><input id="expenseDesc" placeholder="e.g. groceries, travel, subscription">
+ <div class="row"><div><label>Amount (₹)</label><input type="number" id="expenseAmount" min="0" step=".01"></div><div><label>Category</label><select id="expenseCategory"><option>Food</option><option>Transport</option><option>Bills</option><option>EMI</option><option>Shopping</option><option>Health</option><option>Learning</option><option>Other</option></select></div></div>
+ <button class="primary" onclick="saveExpense()">Save expense</button></div>
+ <div class="card"><h3>Spending summary</h3><strong id="spendTotal">₹0</strong><div id="expenseHistory" class="small" style="margin-top:10px">No expenses logged.</div></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="card"><h2>Settings & data</h2><p class="small">Your entries are stored on this iPhone in this app's browser storage. They do not automatically sync to another phone or cloud account.</p>
+ <button class="secondary" onclick="exportData()">Export backup (JSON)</button>
+ <label>Import backup</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)">
+ <label>Starting weight (kg)</label><input id="startWeight" type="number" step=".1" value="88">
+ <label>Target weight (kg)</label><input id="targetWeight" type="number" step=".1" value="74.9">
+ <label>Daily calorie target</label><input id="calTarget" type="number" value="1900">
+ <label>Daily protein target (g)</label><input id="proteinTarget" type="number" value="140">
+ <button class="primary" onclick="saveSettings()">Save settings</button>
+ <div class="small" style="margin-top:12px">iPhone installation: open the hosted app in Safari → tap Share → Add to Home Screen → Add.</div>
+ </div>
+ <div class="card"><h3>Food values</h3><div class="small">This starter app includes estimated values for your common foods. Use the labels on your whey, yogurt and packaged products for accuracy.</div></div>
+</section>
+
+<nav>
+ <button class="active" data-page="home"><b>⌂</b>Home</button>
+ <button data-page="fitness"><b>♥</b>Fitness</button>
+ <button data-page="food"><b>◉</b>Food</button>
+ <button data-page="career"><b>⌘</b>Career</button>
+ <button data-page="finance"><b>₹</b>Finance</button>
+ <button data-page="settings"><b>⚙</b>More</button>
+</nav>
+<script>
+const START='2026-12-02', END='2027-03-01';
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dbKey='project90_v1';
+let data=JSON.parse(localStorage.getItem(dbKey)||'{"fitness":{},"foods":[],"career":[],"expenses":[],"settings":{"startWeight":88,"targetWeight":74.9,"calTarget":1900,"proteinTarget":140}}');
+const foodDB=[
+['Tender coconut water · 250 ml',48,.5,9,.2],['Banana · small',89,1.1,23,.3],['Whey protein · 1 scoop',120,24,3,2],
+['Ragi ball · medium cooked',180,4,38,1.5],['Coffee · black/no sugar',5,.3,.5,0],['Almonds · 6 pieces',42,1.5,1.5,3.6],
+['Raisins · 10 g',30,.3,8,0],['Walnuts · 2 kernels',65,1.5,1.4,6.5],['Small date · 1',23,.2,6,0],
+['Papaya · 150 g',65,.7,16,.2],['Pineapple · 100 g',50,.5,13,.1],['Chicken breast cooked · 100 g',165,31,0,3.6],
+['Whole egg · 1',72,6.3,.4,4.8],['Egg white · 1',17,3.6,.2,0],['Soy chunks dry · 50 g',173,26,17,.5],
+['Cooked dal · 1 cup',180,12,30,1],['High-protein Greek yogurt · 200 g',140,20,8,3],['Regular curd · 100 g',60,3.5,4.5,3],
+['Cooked rice · 100 g',130,2.7,28,.3],['Chapati · 1 medium',120,3.5,20,3],['Vegetables · 1 cup',80,3,12,2],
+['Toned milk · 200 ml',120,6.5,10,6],['Roasted chana · 30 g',120,6,18,2],['Oats · 40 g dry',156,6.8,27,2.8],
+['Cooking oil · 1 tsp',45,0,0,5],['Chicken curry · serving estimate',250,28,8,12],['Sambar · 1 cup',100,5,15,2],['Sprouts · 1 cup',80,7,14,1]
+];
+function persist(){localStorage.setItem(dbKey,JSON.stringify(data));render();}
+function dateVal(id){return $(id).value||today()}
+function dayIndex(d){return Math.floor((new Date(d+'T12:00:00')-new Date(START+'T12:00:00'))/86400000)+1}
+function vegDay(d){let day=new Date(d+'T12:00:00').getDay();return d<'2026-12-11'||[1,4,6].includes(day)}
+function setDefaults(){['fitDate','foodDate','careerDate','expenseDate'].forEach(id=>$(id).value=today());$('startWeight').value=data.settings.startWeight;$('targetWeight').value=data.settings.targetWeight;$('calTarget').value=data.settings.calTarget;$('proteinTarget').value=data.settings.proteinTarget;
+foodDB.forEach((f,i)=>{let o=document.createElement('option');o.value=i;o.textContent=f[0];$('foodItem').appendChild(o)});}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function saveFitness(){let d=dateVal('fitDate');data.fitness[d]={weight:num('weight'),sleep:num('sleep'),steps:num('steps'),water:num('water'),shift:$('shift').value,gym:{warm:$('warm').checked,strength:$('strength').checked,cardio:$('cardio').checked,cool:$('cool').checked},notes:$('workoutNotes').value};persist();alert('Fitness log saved.');}
+function num(id){return parseFloat($(id).value)||0}
+function loadFitness(){let d=dateVal('fitDate'),x=data.fitness[d]||{};$('weight').value=x.weight||'';$('sleep').value=x.sleep||'';$('steps').value=x.steps||'';$('water').value=x.water||'';$('shift').value=x.shift||'3 PM–1 AM';['warm','strength','cardio','cool'].forEach(k=>$(k).checked=!!(x.gym&&x.gym[k]));$('workoutNotes').value=x.notes||'';}
+function addFood(){let d=dateVal('foodDate'),idx=+$('foodItem').value,s=num('servings');if(!s)return alert('Enter servings.');data.foods.push({id:Date.now(),date:d,meal:$('mealType').value,idx,servings:s});persist();}
+function clearFoodDay(){let d=dateVal('foodDate');if(confirm('Delete all food entries for '+d+'?')){data.foods=data.foods.filter(x=>x.date!==d);persist();}}
+function totals(d){let t={k:0,p:0,c:0,f:0};data.foods.filter(x=>x.date===d).forEach(x=>{let f=foodDB[x.idx];if(f){t.k+=f[1]*x.servings;t.p+=f[2]*x.servings;t.c+=f[3]*x.servings;t.f+=f[4]*x.servings;}});return t;}
+function saveCareer(){data.career.push({date:dateVal('careerDate'),hours:num('learnHours'),topic:$('topic').value,notes:$('learnNotes').value});persist();$('learnHours').value='';$('learnNotes').value='';alert('Learning entry saved.');}
+function saveExpense(){let amount=num('expenseAmount');if(!amount)return alert('Enter an amount.');data.expenses.push({date:dateVal('expenseDate'),desc:$('expenseDesc').value,amount,cat:$('expenseCategory').value});persist();$('expenseAmount').value='';$('expenseDesc').value='';}
+function saveSettings(){data.settings={startWeight:num('startWeight')||88,targetWeight:num('targetWeight')||74.9,calTarget:num('calTarget')||1900,proteinTarget:num('proteinTarget')||140};persist();alert('Settings saved.');}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project90-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);persist();alert('Backup imported.');}catch{alert('Invalid backup file.')}};r.readAsText(f);}
+function render(){
+let d=today(),ix=dayIndex(d),t=totals(d),f=data.fitness[d]||{},c=data.career.filter(x=>x.date===d).reduce((a,x)=>a+x.hours,0);
+$('todayLabel').textContent=new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
+$('dayCount').textContent=ix>=1&&ix<=90?`Day ${ix} / 90`:'Challenge starts 2 Dec';
+$('weightBig').textContent=(f.weight?f.weight.toFixed(1):'—')+' kg';$('calBig').textContent=Math.round(t.k)+' / '+data.settings.calTarget;$('proteinBig').textContent=Math.round(t.p)+' / '+data.settings.proteinTarget+' g';$('learningBig').textContent=c.toFixed(1)+' / 2 hrs';
+let tasks=[['Gym completed',f.gym&&f.gym.warm&&f.gym.strength&&f.gym.cardio&&f.gym.cool],['Nutrition logged',t.k>0],['Learning logged',c>=2],['Sleep logged',f.sleep>=7],['Weight logged',!!f.weight]];
+$('homeTasks').innerHTML=tasks.map(x=>`<div class="task"><span style="color:${x[1]?'var(--green)':'var(--muted)'}">${x[1]?'✓':'○'}</span>&nbsp; ${x[0]}</div>`).join('');
+let done=tasks.filter(x=>x[1]).length;$('progressBar').style.width=(done/tasks.length*100)+'%';$('progressText').textContent=Math.round(done/tasks.length*100)+'% complete · '+done+' of '+tasks.length+' priorities';
+$('foodCal').textContent=Math.round(t.k);$('foodProtein').textContent=Math.round(t.p)+' g';$('foodCarbs').textContent=Math.round(t.c)+' g';$('foodFat').textContent=Math.round(t.f)+' g';
+let entries=data.foods.filter(x=>x.date===dateVal('foodDate'));$('foodEntries').innerHTML=entries.length?entries.map(x=>{let a=foodDB[x.idx];return `<div class="task"><span>${x.meal}: ${a[0]} × ${x.servings}</span><span style="margin-left:auto">${Math.round(a[1]*x.servings)} kcal</span><button class="secondary" onclick="removeFood(${x.id})">×</button></div>`}).join(''):'No food logged for this date.';
+let weights=Object.entries(data.fitness).filter(([k,v])=>v.weight).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);$('weightHistory').innerHTML=weights.length?weights.map(([k,v])=>`${k}: <b>${v.weight} kg</b>`).join('<br>'):'No weigh-ins saved yet.';
+$('careerHistory').innerHTML=data.career.slice(-8).reverse().map(x=>`${x.date} · ${x.topic} · ${x.hours}h<br><span class="muted">${x.notes||''}</span>`).join('<br>')||'No learning logged yet.';
+let spend=data.expenses.reduce((a,x)=>a+x.amount,0);$('spendTotal').textContent='₹'+spend.toLocaleString('en-IN');$('expenseHistory').innerHTML=data.expenses.slice(-10).reverse().map(x=>`${x.date} · ${x.desc||x.cat} · ₹${x.amount}`).join('<br>')||'No expenses logged.';
+}
+function removeFood(id){data.foods=data.foods.filter(x=>x.id!==id);persist();}
+['fitDate','foodDate','careerDate','expenseDate'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='fitDate')loadFitness();render();}));
+setDefaults();loadFitness();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
